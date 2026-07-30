@@ -1,0 +1,300 @@
+/* ===========================
+   RESET
+=========================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+#todo{
+    width:650px;
+    background:#ffffff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    animation:fadeIn .6s ease;
+}
+
+/* ===========================
+   HEADING
+=========================== */
+#todo h1{
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:20px;
+    font-size:34px;
+    font-weight:700;
+}
+
+/* ===========================
+   STATISTICS
+=========================== */
+.stats{
+    text-align:center;
+    background:#eef4ff;
+    color:#2563eb;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-weight:bold;
+    font-size:15px;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+#todo input[type="text"],
+#todo input[type="date"]{
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:2px solid #d6d6d6;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+#todo input[type="text"]:focus,
+#todo input[type="date"]:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+}
+
+/* ===========================
+   ADD BUTTON
+=========================== */
+#todo > button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-bottom:20px;
+}
+
+#todo > button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   TASK LIST
+=========================== */
+.todo-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+/* ===========================
+   TASK CARD
+=========================== */
+.todo-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f8fafc;
+    border-left:6px solid #2563eb;
+    border-radius:12px;
+    padding:18px;
+    transition:.3s;
+}
+
+.todo-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* ===========================
+   TASK INFO
+=========================== */
+.todo-item p{
+    font-size:18px;
+    color:#1e293b;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.todo-item small{
+    color:#64748b;
+    font-size:14px;
+}
+
+/* ===========================
+   BUTTON CONTAINER
+=========================== */
+.todo-item div:last-child{
+    display:flex;
+    gap:10px;
+}
+
+/* ===========================
+   COMMON BUTTON STYLE
+=========================== */
+.todo-item button{
+    border:none;
+    padding:9px 14px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+/* COMPLETE */
+.complete{
+    background:#16a34a;
+}
+
+.complete:hover{
+    background:#15803d;
+}
+
+/* EDIT */
+.todo-item button:nth-child(2){
+    background:#f59e0b;
+}
+
+.todo-item button:nth-child(2):hover{
+    background:#d97706;
+}
+
+/* DELETE */
+.todo-item button:nth-child(3){
+    background:#ef4444;
+}
+
+.todo-item button:nth-child(3):hover{
+    background:#dc2626;
+}
+
+/* ===========================
+   COMPLETED TASK
+=========================== */
+.completed{
+    opacity:.7;
+    background:#ecfdf5;
+}
+
+.completed p{
+    text-decoration:line-through;
+    color:#6b7280;
+}
+
+/* ===========================
+   OVERDUE TASK
+=========================== */
+.overdue{
+    border-left:6px solid #dc2626 !important;
+    background:#fff1f2;
+}
+
+/* ===========================
+   SAVE BUTTON
+=========================== */
+.todo-item input{
+    margin-bottom:10px;
+}
+
+.todo-item button{
+    margin-top:5px;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+.todo-list{
+    max-height:420px;
+    overflow-y:auto;
+}
+
+.todo-list::-webkit-scrollbar{
+    width:8px;
+}
+
+.todo-list::-webkit-scrollbar-track{
+    background:#f1f5f9;
+    border-radius:20px;
+}
+
+.todo-list::-webkit-scrollbar-thumb{
+    background:#94a3b8;
+    border-radius:20px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover{
+    background:#64748b;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width:768px){
+
+    #todo{
+        width:100%;
+        padding:20px;
+    }
+
+    .todo-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .todo-item div:last-child{
+        width:100%;
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+    }
+
+    .todo-item button{
+        width:100%;
+    }
+
+    #todo h1{
+        font-size:28px;
+    }
+
+}
